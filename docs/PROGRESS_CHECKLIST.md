@@ -1,6 +1,6 @@
 # MiniBale iOS Learning Roadmap & Progress Checklist
 
-> **Progress Keseluruhan:** `0 / 38 sub-step selesai` (Sedang di **Milestone 0 — Step 0.1**)  
+> **Progress Keseluruhan:** `2 / 38 sub-step selesai` (Sedang di **Milestone 0 — Step 0.3**)  
 > Referensi utama: [IOS_LEARNING_SANDBOX_BLUEPRINT.md](../IOS_LEARNING_SANDBOX_BLUEPRINT.md)
 
 ---
@@ -8,16 +8,16 @@
 ## Milestone 0 — Setup Workspace, `.xcconfig`, & Custom Lifecycle
 *Target: App UIKit murni tanpa Storyboard/SceneDelegate, punya env Dev/Prod, dan custom `TimerApplication`.*
 
-- [ ] **Step 0.1 — Setup folder & buat project Xcode `MiniBale`** *(Sedang dikerjakan)*
+- [x] **Step 0.1 — Setup folder & buat project Xcode `MiniBale`**
   - [x] Buat struktur folder monorepo (`MiniBale/`, `docs/`, `SharedSwiftPackages/`, `BaleModules/`)
   - [x] Buat Xcode App Project `MiniBale` (UIKit/Storyboard template, Swift)
-  - [ ] Set Minimum Deployment ke iOS 15.0 (dan pastikan target Unit Test `XCTest` siap)
-  - [ ] Verifikasi `⌘R` berhasil jalan di iPhone Simulator (layar putih)
-- [ ] **Step 0.2 — Bersihkan `Main.storyboard` & `SceneDelegate`**
-  - [ ] Hapus `Main.storyboard`, `SceneDelegate.swift`, dan `ViewController.swift` bawaan
-  - [ ] Bersihkan key `Application Scene Manifest` & `Main storyboard file base name` di `Info.plist` / Build Settings
-  - [ ] Siapkan `var window: UIWindow?` di `AppDelegate`
-- [ ] **Step 0.3 — Konfigurasi Environment (`.xcconfig` → `Info.plist` → `Environment.swift`)**
+  - [x] Set Minimum Deployment ke iOS 15.6
+  - [x] Verifikasi `⌘R` berhasil jalan di iPhone Simulator (layar putih)
+- [x] **Step 0.2 — Bersihkan `Main.storyboard` & `SceneDelegate`**
+  - [x] Hapus `Main.storyboard`, `SceneDelegate.swift`, dan `ViewController.swift` bawaan
+  - [x] Bersihkan key `Application Scene Manifest` & `Main storyboard file base name` di `Info.plist` / Build Settings
+  - [x] Siapkan `var window: UIWindow?` di `AppDelegate`
+- [ ] **Step 0.3 — Konfigurasi Environment (`.xcconfig` → `Info.plist` → `Environment.swift`)** *(Sedang dikerjakan)*
   - [ ] Buat `DevConfig.xcconfig` & `ProdConfig.xcconfig` (termasuk trik `https:/$()/`)
   - [ ] Hubungkan `.xcconfig` ke Build Configuration (`Debug` / `Release`) di Xcode Project
   - [ ] Mapping variabel `$(BASE_URL)`, `$(VARIANT)`, `$(URL_DEEPLINK)`, `$(HMAC_SHA256_KEY)` di `Info.plist`
@@ -33,13 +33,13 @@
 
 ---
 
-## Milestone 1 — Local SPM `UtilityLibrary` & `SharedModel`
-*Target: Fondasi monorepo Local Swift Packages, DI Container, Property Wrappers, dan Thread-Safe Caching.*
+## Milestone 1 — Local SPM `UtilityLibrary` & `SharedModel` (+ Git Submodule)
+*Target: Fondasi monorepo Local Swift Packages sebagai Git Submodule, DI Container, Property Wrappers, dan Thread-Safe Caching.*
 
-- [ ] **Step 1.1 — Setup `SharedSwiftPackages/SharedModel`**
-  - [ ] Buat local Swift Package `SharedModel` di dalam `SharedSwiftPackages/`
+- [ ] **Step 1.1 — Setup `SharedSwiftPackages/SharedModel` (sebagai Git Submodule)**
+  - [ ] Buat local Swift Package `SharedModel` dengan repo Git terpisah & mount via `git submodule add` ke `SharedSwiftPackages/SharedModel`
   - [ ] Tambahkan `AccountModel`, `AppLanguage`, dan pindahkan `IdleTimerControlling` ke `SharedModel`
-  - [ ] Link `SharedModel` ke target aplikasi `MiniBale`
+  - [ ] Link `SharedModel` ke target aplikasi `MiniBale` & latih alur commit submodule → update pointer di root repo
 - [ ] **Step 1.2 — Setup `SharedSwiftPackages/UtilityLibrary` & DI Container**
   - [ ] Buat local Swift Package `UtilityLibrary`
   - [ ] Implementasikan `protocol Module`, `final class Injector` (`shared`, `register`, `resolve`, `resolveOrNil`), dan `@propertyWrapper struct Inject<T>`

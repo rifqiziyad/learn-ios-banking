@@ -1,0 +1,13 @@
+//
+//  ProdConfig.xcconfig
+//  MiniBale
+//
+//  Created by Rifqi Ziyad Imtinan on 16/12/26.
+//
+
+BASE_URL = https:/$()/api.sandboxbank.local/
+APP_NAME = MiniBale
+APP_IDENTIFIER = com.sandbox.minibale
+VARIANT = PROD
+URL_DEEPLINK = minibale
+HMAC_SHA256_KEY = dummy_prod_hmac_secret_key_2026
